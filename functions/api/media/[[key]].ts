@@ -7,6 +7,7 @@ export const onRequestGet = async (ctx: PagesContext<{ key: string | string[] }>
     return new Response('Not Found', { status: 404 });
   }
 
+  if (!ctx.env.MEDIA) return new Response('Not Found', { status: 404 });
   const obj = await ctx.env.MEDIA.get(key);
   if (!obj) {
     return new Response('Not Found', { status: 404 });

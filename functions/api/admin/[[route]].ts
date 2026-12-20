@@ -96,6 +96,7 @@ export const onRequest = async (ctx: PagesContext<{ route: string | string[] }>)
   }
 
   if (route === 'uploads' && method === 'PUT') {
+    if (!MEDIA) return jsonResponse({ error: 'تخزين الصور (R2) غير مفعّل بعد. الصق رابط صورة بدلًا من الرفع.' }, 503);
     const mime = ctx.request.headers.get('Content-Type') || 'image/webp';
     if (!['image/webp', 'image/jpeg', 'image/png'].includes(mime)) {
       return jsonResponse({ error: 'نوع الصورة غير مسموح' }, 400);

@@ -5,11 +5,12 @@ pages_build_output_dir = "dist"
 [[d1_databases]]
 binding = "DB"
 database_name = "ould-yenge-db"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "d7845f08-5c20-46ae-a9d3-8aaf67c8063c"
 
-[[r2_buckets]]
-binding = "MEDIA"
-bucket_name = "ould-yenge-media"
+# R2 disabled until activated (needs a payment card). Then uncomment:
+# [[r2_buckets]]
+# binding = "MEDIA"
+# bucket_name = "ould-yenge-media"
 
 [vars]
 SITE_URL = "https://ould-yenge.pages.dev"

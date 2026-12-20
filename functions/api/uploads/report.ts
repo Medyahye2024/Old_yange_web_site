@@ -4,6 +4,9 @@ import type { PagesContext } from '../../types';
 const ALLOWED_MIMES = ['image/webp', 'image/jpeg', 'image/png'];
 
 export const onRequestPut = async (ctx: PagesContext) => {
+  if (!ctx.env.MEDIA) {
+    return jsonResponse({ error: 'رفع الصور غير مفعّل حاليًا' }, 503);
+  }
   const uploadToken = ctx.request.headers.get('X-Report-Upload-Token');
   if (!uploadToken || !(await verifyUploadToken(uploadToken, ctx.env.SESSION_SECRET))) {
     return jsonResponse({ error: 'رمز الرفع غير صالح' }, 401);

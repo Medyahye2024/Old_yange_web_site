@@ -581,6 +581,16 @@ export const AdminPage: React.FC = () => {
                         />
                       )}
                     </div>
+                    <input
+                      type="url"
+                      dir="ltr"
+                      placeholder="أو الصق رابط صورة (https://...) إذا لم يكن التخزين مفعّلًا"
+                      value={/^https?:\/\//.test(editing.cover_key || '') ? editing.cover_key ?? '' : ''}
+                      onChange={(e) =>
+                        setEditing({ ...editing, cover_key: e.target.value, thumb_key: e.target.value })
+                      }
+                      className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs"
+                    />
                   </div>
 
                   <div className="sm:col-span-2 flex flex-wrap gap-4 pt-1">
