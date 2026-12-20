@@ -1,10 +1,11 @@
 import { jsonResponse, verifyUploadToken } from '../../_shared';
+import { putMedia, storageEnabled } from '../../storage';
 import type { PagesContext } from '../../types';
 
 const ALLOWED_MIMES = ['image/webp', 'image/jpeg', 'image/png'];
 
 export const onRequestPut = async (ctx: PagesContext) => {
-  if (!ctx.env.MEDIA) {
+  if (!storageEnabled(ctx.env)) {
     return jsonResponse({ error: 'رفع الصور غير مفعّل حاليًا' }, 503);
   }
   const uploadToken = ctx.request.headers.get('X-Report-Upload-Token');
@@ -25,7 +26,11 @@ export const onRequestPut = async (ctx: PagesContext) => {
   const ext = mime === 'image/png' ? 'png' : mime === 'image/jpeg' ? 'jpg' : 'webp';
   const key = `reports/${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${ext}`;
 
-  await ctx.env.MEDIA.put(key, buf, { httpMetadata: { contentType: mime } });
+  try {
+    await putMedia(ctx.env, key, buf, mime);
+  } catch {
+    return jsonResponse({ error: 'فشل رفع الصورة' }, 502);
+  }
   await ctx.env.DB.prepare(
     'INSERT INTO media (r2_key, bytes, mime, owner_type, owner_id, created_at) VALUES (?, ?, ?, ?, ?, ?)'
   )

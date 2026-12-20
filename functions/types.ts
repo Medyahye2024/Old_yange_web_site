@@ -27,7 +27,10 @@ export interface R2Bucket {
 
 export interface Env {
   DB: D1Database;
-  MEDIA: R2Bucket;
+  MEDIA?: R2Bucket;
+  SUPABASE_URL?: string;
+  SUPABASE_SECRET_KEY?: string;
+  SUPABASE_BUCKET?: string;
   SITE_URL?: string;
   TURNSTILE_SITE_KEY?: string;
   ADMIN_EMAIL?: string;

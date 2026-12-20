@@ -1,3 +1,4 @@
+import { publicMediaBase } from '../storage';
 import type { PagesContext } from '../types';
 
 function escapeHtml(input: string): string {
@@ -29,6 +30,8 @@ export const onRequestGet = async (ctx: PagesContext<{ slug: string }>) => {
     ? article.cover_key
     : article.cover_key?.startsWith('/')
     ? `${siteUrl}${article.cover_key}`
+    : publicMediaBase(ctx.env)
+    ? `${publicMediaBase(ctx.env)}/${(article.cover_key || '').split('/').map(encodeURIComponent).join('/')}`
     : `${siteUrl}/api/media/${encodeURIComponent(article.cover_key || '')}`;
   const targetUrl = `${siteUrl}/article/${encodeURIComponent(article.slug)}`;
 

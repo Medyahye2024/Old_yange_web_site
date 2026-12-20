@@ -89,6 +89,7 @@ export interface SiteSettings {
   contact_phone: string;
   auto_delete_days: string;
   turnstile_site_key?: string;
+  media_base_url?: string;
 }
 
 export interface FeedResponse {

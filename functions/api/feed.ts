@@ -1,4 +1,5 @@
 import { jsonResponse } from '../_shared';
+import { publicMediaBase } from '../storage';
 import type { PagesContext } from '../types';
 
 export const onRequestGet = async (ctx: PagesContext) => {
@@ -43,6 +44,8 @@ export const onRequestGet = async (ctx: PagesContext) => {
   }>();
   const settings: Record<string, string> = {};
   for (const row of settingsRows) settings[row.key] = row.value;
+  const mediaBase = publicMediaBase(ctx.env);
+  if (mediaBase) settings.media_base_url = mediaBase;
   if (ctx.env.TURNSTILE_SITE_KEY) settings.turnstile_site_key = ctx.env.TURNSTILE_SITE_KEY;
 
   return jsonResponse({ hero, breaking, grid, video, opinions, categories, ads, settings }, 200, 60);

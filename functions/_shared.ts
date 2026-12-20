@@ -1,3 +1,4 @@
+import { publicMediaBase } from './storage';
 import type { Env } from './types';
 
 export function jsonResponse(data: unknown, status = 200, cacheSeconds = 0): Response {
@@ -163,7 +164,9 @@ export async function notifyAdminOfReport(
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             chat_id: env.TELEGRAM_CHAT_ID,
-            photo: `${siteUrl}/api/media/${encodeURIComponent(report.media_keys[0])}`,
+            photo: publicMediaBase(env)
+              ? `${publicMediaBase(env)}/${report.media_keys[0].split('/').map(encodeURIComponent).join('/')}`
+              : `${siteUrl}/api/media/${encodeURIComponent(report.media_keys[0])}`,
             caption: `صورة البلاغ #${report.id}`,
           }),
         });

@@ -5,6 +5,7 @@ import {
   verifyPbkdf2Password,
   verifySessionCookie,
 } from '../../_shared';
+import { deleteMedia, putMedia, storageEnabled } from '../../storage';
 import type { PagesContext } from '../../types';
 
 function slugify(title: string): string {
@@ -23,7 +24,7 @@ export const onRequest = async (ctx: PagesContext<{ route: string | string[] }>)
     : [ctx.params.route || ''];
   const route = routeParts.join('/');
   const method = ctx.request.method;
-  const { DB, MEDIA } = ctx.env;
+  const { DB } = ctx.env;
 
   if (route === 'session' && method === 'GET') {
     const sess = await verifySessionCookie(ctx.request, ctx.env);
@@ -96,7 +97,7 @@ export const onRequest = async (ctx: PagesContext<{ route: string | string[] }>)
   }
 
   if (route === 'uploads' && method === 'PUT') {
-    if (!MEDIA) return jsonResponse({ error: 'تخزين الصور (R2) غير مفعّل بعد. الصق رابط صورة بدلًا من الرفع.' }, 503);
+    if (!storageEnabled(ctx.env)) return jsonResponse({ error: 'تخزين الصور غير مفعّل بعد. الصق رابط صورة بدلًا من الرفع.' }, 503);
     const mime = ctx.request.headers.get('Content-Type') || 'image/webp';
     if (!['image/webp', 'image/jpeg', 'image/png'].includes(mime)) {
       return jsonResponse({ error: 'نوع الصورة غير مسموح' }, 400);
@@ -107,7 +108,11 @@ export const onRequest = async (ctx: PagesContext<{ route: string | string[] }>)
     }
     const ext = mime === 'image/png' ? 'png' : mime === 'image/jpeg' ? 'jpg' : 'webp';
     const key = `articles/${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${ext}`;
-    await MEDIA.put(key, buf, { httpMetadata: { contentType: mime } });
+    try {
+      await putMedia(ctx.env, key, buf, mime);
+    } catch {
+      return jsonResponse({ error: 'فشل رفع الصورة إلى التخزين' }, 502);
+    }
     await DB.prepare(
       'INSERT INTO media (r2_key, bytes, mime, owner_type, owner_id, created_at) VALUES (?, ?, ?, ?, ?, ?)'
     )
@@ -220,7 +225,7 @@ export const onRequest = async (ctx: PagesContext<{ route: string | string[] }>)
         (k): k is string => Boolean(k && !k.startsWith('/images/'))
       );
       if (keys.length) {
-        await MEDIA.delete(keys);
+        await deleteMedia(ctx.env, keys);
         for (const k of keys) {
           await DB.prepare('DELETE FROM media WHERE r2_key = ?').bind(k).run();
         }

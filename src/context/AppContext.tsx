@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { getDir, UI_TEXT } from '../i18n/translations';
 import { fetchFeed, getFallbackFeed } from '../lib/api';
+import { setMediaBase } from '../utils/format';
 import type { Article, FeedResponse, Language } from '../types';
 import {
   getFavorites,
@@ -77,6 +78,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const refreshFeed = useCallback(async () => {
     setLoadingFeed(true);
     const { data, offline: isOff } = await fetchFeed();
+    setMediaBase(data.settings?.media_base_url);
     setFeed(data);
     setOffline(isOff || !navigator.onLine);
     setLoadingFeed(false);

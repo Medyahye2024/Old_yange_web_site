@@ -84,11 +84,17 @@ export function extractYouTubeId(url?: string | null): string | null {
   return null;
 }
 
+let mediaBase: string | null = null;
+export function setMediaBase(base?: string | null): void {
+  mediaBase = base ? base.replace(/\/+$/, '') : null;
+}
+
 export function resolveMediaUrl(key?: string | null): string {
   if (!key) return '/images/seed/hero-meeting.png';
   if (key.startsWith('http://') || key.startsWith('https://') || key.startsWith('/') || key.startsWith('data:')) {
     return key;
   }
+  if (mediaBase) return `${mediaBase}/${key.split('/').map(encodeURIComponent).join('/')}`;
   return `/api/media/${encodeURIComponent(key)}`;
 }
 

@@ -1,3 +1,4 @@
+import { publicMediaBase } from '../../storage';
 import type { PagesContext } from '../../types';
 
 export const onRequestGet = async (ctx: PagesContext<{ key: string | string[] }>) => {
@@ -7,6 +8,10 @@ export const onRequestGet = async (ctx: PagesContext<{ key: string | string[] }>
     return new Response('Not Found', { status: 404 });
   }
 
+  const base = publicMediaBase(ctx.env);
+  if (base) {
+    return Response.redirect(`${base}/${key.split('/').map(encodeURIComponent).join('/')}`, 302);
+  }
   if (!ctx.env.MEDIA) return new Response('Not Found', { status: 404 });
   const obj = await ctx.env.MEDIA.get(key);
   if (!obj) {

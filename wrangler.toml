@@ -13,6 +13,8 @@ database_id = "d7845f08-5c20-46ae-a9d3-8aaf67c8063c"
 # bucket_name = "ould-yenge-media"
 
 [vars]
+SUPABASE_URL = "https://pgvatjboschrkatgsqoh.supabase.co"
+SUPABASE_BUCKET = "media"
 SITE_URL = "https://ould-yenge.pages.dev"
 TURNSTILE_SITE_KEY = ""
 ADMIN_EMAIL = "admin@ould-yenge.info"

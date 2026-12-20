@@ -1,8 +1,8 @@
-import type { D1Database, R2Bucket } from '../functions/types';
+import { deleteMedia, pingStorage, putMedia, type StorageEnv } from '../functions/storage';
+import type { D1Database } from '../functions/types';
 
-export interface CronEnv {
+export interface CronEnv extends StorageEnv {
   DB: D1Database;
-  MEDIA: R2Bucket;
 }
 
 /**
@@ -14,6 +14,7 @@ export interface CronEnv {
 export default {
   async scheduled(_event: { cron: string }, env: CronEnv): Promise<void> {
     const now = Date.now();
+    await pingStorage(env).catch(() => undefined);
 
     // 1. Publish scheduled articles
     await env.DB.prepare(
@@ -33,7 +34,7 @@ export default {
     for (const r of expiredReports) {
       const keys = r.media_keys ? (JSON.parse(r.media_keys) as string[]) : [];
       if (keys.length) {
-        await env.MEDIA.delete(keys);
+        await deleteMedia(env, keys);
         for (const k of keys) {
           await env.DB.prepare('DELETE FROM media WHERE r2_key = ?').bind(k).run();
         }
@@ -51,17 +52,20 @@ export default {
     ]);
 
     const backupKey = `backups/backup-${new Date().toISOString().slice(0, 10)}.json`;
-    await env.MEDIA.put(
-      backupKey,
-      JSON.stringify({
+    if (env.MEDIA || (env.SUPABASE_URL && env.SUPABASE_SECRET_KEY)) {
+      await putMedia(
+        env,
+        backupKey,
+        new TextEncoder().encode(JSON.stringify({
         exportedAt: new Date().toISOString(),
         categories: categories.results,
         articles: articles.results,
         reports: reports.results,
         ads: ads.results,
         settings: settings.results,
-      }),
-      { httpMetadata: { contentType: 'application/json' } }
-    );
+      })).buffer as ArrayBuffer,
+        'application/json'
+      );
+    }
   },
 };

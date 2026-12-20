@@ -11,6 +11,16 @@ All commands are run from the project folder. You need a free Cloudflare account
 
 Copy the `database_id` printed by the first command into BOTH `wrangler.toml` and `workers/wrangler.toml`.
 
+## 2b. Image storage without a card: Supabase Storage
+Create a public bucket named `media` in Supabase, put the project URL in `SUPABASE_URL` (already in `wrangler.toml`),
+and store the secret key (never commit it):
+
+    npx wrangler pages secret put SUPABASE_SECRET_KEY --project-name ould-yenge
+    npx wrangler secret put SUPABASE_SECRET_KEY -c workers/wrangler.toml
+
+If `SUPABASE_URL` + `SUPABASE_SECRET_KEY` are set they are used for images; otherwise R2 (`MEDIA`) is used.
+The cron worker also pings Supabase every run so the free project is not paused for inactivity.
+
 ## 3. Apply the schema and seed data
     npx wrangler d1 execute ould-yenge-db --remote --file=migrations/0001_init.sql
     npx wrangler d1 execute ould-yenge-db --remote --file=migrations/0002_seed.sql
