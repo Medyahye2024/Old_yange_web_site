@@ -1,0 +1,27 @@
+{
+  "name": "ولد ينج إنفو — نافذتك على كيدي ماغا",
+  "short_name": "ولد ينج",
+  "description": "موقع ولد ينج إنفو الإخباري — أخبار ولد ينج وكيدي ماغا لحظة بلحظة",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F3F4F6",
+  "theme_color": "#0A5C36",
+  "icons": [
+    {
+      "src": "/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

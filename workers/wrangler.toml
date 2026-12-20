@@ -1,0 +1,17 @@
+# Cron worker: publishes scheduled articles, purges rejected reports, writes weekly backups.
+# Deploy with:  npx wrangler deploy -c workers/wrangler.toml
+name = "ould-yenge-cron"
+main = "cron-worker.ts"
+compatibility_date = "2026-01-01"
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ould-yenge-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "ould-yenge-media"

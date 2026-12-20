@@ -1,0 +1,19 @@
+name = "ould-yenge-info"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ould-yenge-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "ould-yenge-media"
+
+[vars]
+SITE_URL = "https://ould-yenge.pages.dev"
+TURNSTILE_SITE_KEY = ""
+ADMIN_EMAIL = "admin@ould-yenge.info"
+# Configure secrets via `wrangler pages secret put`:
+# ADMIN_PASSWORD_HASH, SESSION_SECRET, TURNSTILE_SECRET_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, RESEND_API_KEY
