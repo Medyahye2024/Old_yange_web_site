@@ -12,9 +12,10 @@ binding = "DB"
 database_name = "ould-yenge-db"
 database_id = "d7845f08-5c20-46ae-a9d3-8aaf67c8063c"
 
-[[r2_buckets]]
-binding = "MEDIA"
-bucket_name = "ould-yenge-media"
+# R2 disabled (needs a card). Images/backups use Supabase.
+# [[r2_buckets]]
+# binding = "MEDIA"
+# bucket_name = "ould-yenge-media"
 
 [vars]
 SUPABASE_URL = "https://pgvatjboschrkatgsqoh.supabase.co"
