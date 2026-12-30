@@ -114,6 +114,26 @@ export const MorePage: React.FC = () => {
         </p>
       </section>
 
+      {/* Team */}
+      <section className="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-gray-100 dark:border-slate-800 space-y-3">
+        <div className="flex items-center gap-2 text-[#0A5C36] dark:text-emerald-400 font-extrabold text-sm">
+          <Info className="w-4 h-4" />
+          <h2>{t.teamTitle}</h2>
+        </div>
+        <ul className="space-y-2.5 text-xs sm:text-sm text-gray-600 dark:text-slate-300 leading-relaxed">
+          <li>
+            <b className="text-gray-900 dark:text-white">Mohamed Yahye</b>
+            <br />
+            {t.teamRole1}
+          </li>
+          <li>
+            <b className="text-gray-900 dark:text-white">Ould Ewa</b>
+            <br />
+            {t.teamRole2}
+          </li>
+        </ul>
+      </section>
+
       {/* Contact Us */}
       <section
         id="contact"

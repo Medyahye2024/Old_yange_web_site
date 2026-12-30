@@ -41,6 +41,14 @@ class _MorePageState extends State<MorePage> {
           ]),
         ),
         _card(
+          'فريق العمل',
+          Icons.groups_outlined,
+          const Text(
+            'Mohamed Yahye\nمهندس برمجة وأمن سيبراني — عمل على تطوير هذا المشروع (الموقع والتطبيق والحماية)\n\nOuld Ewa\nالجانب القراري في المشروع',
+            style: TextStyle(height: 1.8),
+          ),
+        ),
+        _card(
           'سياسة الخصوصية',
           Icons.shield_outlined,
           const Text(
