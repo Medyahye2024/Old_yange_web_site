@@ -5,3 +5,10 @@ dist
 .dev.vars
 *.tsbuildinfo
 IMG-*.jpg
+mobile/android/key.properties
+mobile/android/keystore/
+*.jks
+mobile/build/
+mobile/.dart_tool/
+mobile/android/.gradle/
+mobile/android/local.properties

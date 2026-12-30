@@ -48,7 +48,8 @@ export function getFallbackFeed(): FeedResponse {
   } catch {
     // ignore
   }
-  const published = SEED_ARTICLES.filter((a) => a.status === 'published');
+  // Production never shows demo articles: their slugs do not exist in the database.
+  const published = import.meta.env.DEV ? SEED_ARTICLES.filter((a) => a.status === 'published') : [];
   return {
     hero: published.find((a) => a.is_featured === 1) || published[0] || null,
     breaking: published.filter((a) => a.is_breaking === 1),
@@ -56,8 +57,8 @@ export function getFallbackFeed(): FeedResponse {
     video: published.find((a) => a.kind === 'video') || null,
     opinions: published.filter((a) => a.kind === 'opinion'),
     categories: SEED_CATEGORIES,
-    ads: SEED_ADS,
-    settings: SEED_SETTINGS,
+    ads: import.meta.env.DEV ? SEED_ADS : [],
+    settings: { ...SEED_SETTINGS, live_on: import.meta.env.DEV ? SEED_SETTINGS.live_on : '0' },
   };
 }
 

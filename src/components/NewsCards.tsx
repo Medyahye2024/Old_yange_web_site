@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Bookmark, Eye, Flame, Play, Share2, Video } from 'lucide-react';
+import { Bookmark, Flame, Play, Share2, Video } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import type { AdBanner, Article } from '../types';
 import {
@@ -179,8 +179,8 @@ export const VideoFeatureCard: React.FC<{ article: Article }> = ({ article }) =>
 
       <div className="pt-2 flex items-center justify-between text-gray-400 text-[10.5px] sm:text-xs">
         <span className="inline-flex items-center gap-1">
-          <Eye className="w-3.5 h-3.5" />
-          <span>{t.views}</span>
+          <Play className="w-3.5 h-3.5" />
+          <span>{t.video}</span>
         </span>
         <span>{formatRelativeTime(article.published_at, lang)}</span>
       </div>

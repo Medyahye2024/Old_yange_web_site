@@ -12,6 +12,7 @@ import {
   Shield,
   Sun,
 } from 'lucide-react';
+import { DownloadAppCard } from '../components/DownloadApp';
 import { useApp } from '../context/AppContext';
 
 export const MorePage: React.FC = () => {
@@ -37,6 +38,8 @@ export const MorePage: React.FC = () => {
         </div>
         <span className="text-xs font-bold bg-white/20 px-3 py-1 rounded-full">ابدأ</span>
       </Link>
+
+      <DownloadAppCard />
 
       {/* Preferences: Language, Dark Mode, Install PWA */}
       <section className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-gray-100 dark:border-slate-800 space-y-3">
@@ -120,11 +123,15 @@ export const MorePage: React.FC = () => {
         <div className="space-y-1.5 text-xs sm:text-sm text-gray-600 dark:text-slate-300">
           <div className="flex items-center gap-2">
             <Mail className="w-4 h-4 text-[#0A5C36]" />
-            <span>{feed.settings.contact_email}</span>
+            <a href={`mailto:${feed.settings.contact_email}`} className="hover:underline">
+              {feed.settings.contact_email}
+            </a>
           </div>
           <div className="flex items-center gap-2">
             <Phone className="w-4 h-4 text-[#0A5C36]" />
-            <span dir="ltr">{feed.settings.contact_phone}</span>
+            <a href={`tel:${(feed.settings.contact_phone || '').replace(/\s+/g, '')}`} dir="ltr" className="hover:underline">
+              {feed.settings.contact_phone}
+            </a>
           </div>
         </div>
       </section>

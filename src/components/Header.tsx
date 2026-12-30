@@ -17,6 +17,7 @@ import {
 import { useApp } from '../context/AppContext';
 import { getCategoryName } from '../utils/format';
 import { BrandLogoMark } from './BrandLogo';
+import { DownloadAppButton } from './DownloadApp';
 
 export const Header: React.FC = () => {
   const { lang, setLang, t, feed, dark, toggleDark } = useApp();
@@ -113,27 +114,26 @@ export const Header: React.FC = () => {
           {/* Desktop Header (>= lg): Full news portal masthead */}
           <div className="hidden lg:flex items-center justify-between py-3 gap-6">
             {/* Brand */}
-            <Link to="/" className="flex items-center gap-3 group shrink-0">
-              <BrandLogoMark className="w-11 h-11 transition-transform group-hover:scale-105" />
-              <div>
-                <div className="flex items-center gap-2">
-                  <span className="text-2xl font-extrabold text-[#0A5C36] dark:text-emerald-400 leading-none">
+            <div className="flex items-center gap-3 shrink-0">
+              <Link to="/" className="flex items-center gap-3 group">
+                <BrandLogoMark className="w-11 h-11 transition-transform group-hover:scale-105" />
+                <div>
+                  <span className="block text-2xl font-extrabold text-[#0A5C36] dark:text-emerald-400 leading-none">
                     {t.siteName}
                   </span>
-                  {liveOn && (
-                    <Link
-                      to="/live"
-                      onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FDF0F0] border border-[#F5C6C6] text-[#D92D20] text-xs font-bold"
-                    >
-                      <span className="w-2 h-2 rounded-full bg-[#D92D20] animate-live-dot" />
-                      <span>{t.live}</span>
-                    </Link>
-                  )}
+                  <p className="text-xs text-gray-500 dark:text-slate-400 mt-1">{t.tagline}</p>
                 </div>
-                <p className="text-xs text-gray-500 dark:text-slate-400 mt-1">{t.tagline}</p>
-              </div>
-            </Link>
+              </Link>
+              {liveOn && (
+                <Link
+                  to="/live"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FDF0F0] border border-[#F5C6C6] text-[#D92D20] text-xs font-bold"
+                >
+                  <span className="w-2 h-2 rounded-full bg-[#D92D20] animate-live-dot" />
+                  <span>{t.live}</span>
+                </Link>
+              )}
+            </div>
 
             {/* Primary Nav Links */}
             <nav className="flex items-center gap-5 text-sm font-bold text-gray-700 dark:text-slate-200">
@@ -192,6 +192,8 @@ export const Header: React.FC = () => {
                 {dark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
               </button>
 
+              <DownloadAppButton compact />
+
               <Link
                 to="/report"
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0A5C36] hover:bg-[#074629] text-white text-xs font-bold shadow-sm transition"
@@ -247,6 +249,8 @@ export const Header: React.FC = () => {
                 <Camera className="w-5 h-5" />
                 <span>{t.reportNews}</span>
               </Link>
+
+              <DownloadAppButton className="w-full" />
 
               <div className="space-y-1 text-sm font-bold text-gray-800 dark:text-slate-100">
                 <Link

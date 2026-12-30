@@ -90,7 +90,7 @@ export function setMediaBase(base?: string | null): void {
 }
 
 export function resolveMediaUrl(key?: string | null): string {
-  if (!key) return '/images/seed/hero-meeting.png';
+  if (!key) return '/placeholder.svg';
   if (key.startsWith('http://') || key.startsWith('https://') || key.startsWith('/') || key.startsWith('data:')) {
     return key;
   }

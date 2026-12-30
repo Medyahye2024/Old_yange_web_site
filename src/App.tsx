@@ -1,4 +1,4 @@
-import React, { Suspense, lazy } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { BottomNav } from './components/BottomNav';
 import { BreakingTicker } from './components/BreakingTicker';
@@ -6,6 +6,7 @@ import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { ShareModal } from './components/ShareModal';
 import { AppProvider } from './context/AppContext';
+import { AppDownloadPage } from './pages/AppDownloadPage';
 import { ArticlePage } from './pages/ArticlePage';
 import { FavoritesPage } from './pages/FavoritesPage';
 import { HomePage } from './pages/HomePage';
@@ -20,12 +21,28 @@ const AdminPage = lazy(() =>
   import('./pages/AdminPage').then((m) => ({ default: m.AdminPage }))
 );
 
+const ScrollManager: React.FC = () => {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (hash) {
+      const el = document.getElementById(hash.slice(1));
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+    }
+    window.scrollTo(0, 0);
+  }, [pathname, hash]);
+  return null;
+};
+
 const AppShell: React.FC = () => {
   const { pathname } = useLocation();
   const isAdmin = pathname.startsWith('/admin');
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F3F4F6] dark:bg-slate-950 text-[#111827] dark:text-slate-100">
+      <ScrollManager />
       {!isAdmin && <Header />}
       {!isAdmin && <BreakingTicker />}
 
@@ -48,6 +65,7 @@ const AppShell: React.FC = () => {
             <Route path="/favorites" element={<FavoritesPage />} />
             <Route path="/live" element={<LivePage />} />
             <Route path="/more" element={<MorePage />} />
+            <Route path="/app" element={<AppDownloadPage />} />
             <Route path="/report" element={<ReportPage />} />
             <Route path="/admin" element={<AdminPage />} />
             <Route path="*" element={<HomePage />} />

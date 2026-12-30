@@ -90,6 +90,7 @@ export interface SiteSettings {
   auto_delete_days: string;
   turnstile_site_key?: string;
   media_base_url?: string;
+  app_download_url?: string;
 }
 
 export interface FeedResponse {

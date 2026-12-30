@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { WifiOff } from 'lucide-react';
 import { CategoryTabs } from '../components/CategoryTabs';
+import { DownloadAppCard } from '../components/DownloadApp';
 import {
   AdSlotCard,
   CardSkeleton,
@@ -33,7 +34,11 @@ export const HomePage: React.FC = () => {
           </div>
         )}
 
-        {loadingFeed && !hero ? (
+        {!loadingFeed && !hero && grid.length === 0 && !video && opinions.length === 0 ? (
+          <div className="bg-white dark:bg-slate-900 rounded-2xl p-10 text-center text-sm text-gray-500 dark:text-slate-400">
+            {t.emptyHome}
+          </div>
+        ) : loadingFeed && !hero ? (
           <div className="space-y-4">
             <div className="h-56 sm:h-72 rounded-2xl bg-gray-200 dark:bg-slate-800 animate-pulse" />
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
@@ -129,6 +134,8 @@ export const HomePage: React.FC = () => {
                 ))}
               </div>
             </section>
+
+            <DownloadAppCard />
 
             <div className="pt-2 flex justify-center">
               <Link

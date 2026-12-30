@@ -50,6 +50,9 @@ export const Footer: React.FC = () => {
               <Camera className="w-3.5 h-3.5" />
               <span>{t.reportNews}</span>
             </Link>
+            <Link to="/app" className="hover:text-[#0A5C36]">
+              {t.downloadApp}
+            </Link>
             <Link to="/more" className="hover:text-[#0A5C36]">
               {t.aboutUs} & {t.contactUs}
             </Link>
