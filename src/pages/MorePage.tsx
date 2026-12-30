@@ -49,7 +49,7 @@ export const MorePage: React.FC = () => {
             <span>{t.languageLabel}</span>
           </span>
           <div className="flex gap-1.5">
-            {(['ar', 'fr', 'snk'] as const).map((code) => (
+            {(['ar', 'fr'] as const).map((code) => (
               <button
                 key={code}
                 type="button"
@@ -60,7 +60,7 @@ export const MorePage: React.FC = () => {
                     : 'bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-slate-300'
                 }`}
               >
-                {code === 'ar' ? 'العربية' : code === 'fr' ? 'FR' : 'Soninké'}
+                {code === 'ar' ? 'العربية' : 'Français'}
               </button>
             ))}
           </div>

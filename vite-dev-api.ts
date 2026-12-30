@@ -99,7 +99,6 @@ function enrichArticle(a: Article, cats: Category[]): Article {
     category_slug: cat?.slug || a.category_slug || 'local',
     category_name_ar: cat?.name_ar || a.category_name_ar || 'محليات',
     category_name_fr: cat?.name_fr || a.category_name_fr || 'Local',
-    category_name_snk: cat?.name_snk || a.category_name_snk || 'Kaara',
   };
 }
 
@@ -446,13 +445,10 @@ export function localDevApiPlugin(): Plugin {
                 kind: body.kind || 'news',
                 title: body.title.trim(),
                 title_fr: body.title_fr || null,
-                title_snk: body.title_snk || null,
                 summary: body.summary || '',
                 summary_fr: body.summary_fr || null,
-                summary_snk: body.summary_snk || null,
                 body: body.body || '',
                 body_fr: body.body_fr || null,
-                body_snk: body.body_snk || null,
                 category_id: Number(body.category_id || 1),
                 cover_key: body.cover_key || '/images/seed/hero-meeting.jpg',
                 thumb_key: body.thumb_key || body.cover_key || '/images/seed/hero-meeting.jpg',
@@ -593,7 +589,6 @@ export function localDevApiPlugin(): Plugin {
                 slug: body.slug || `cat-${nextId}`,
                 name_ar: body.name_ar || 'تصنيف جديد',
                 name_fr: body.name_fr || null,
-                name_snk: body.name_snk || null,
                 sort: body.sort ?? nextId,
                 active: body.active ?? 1,
               };

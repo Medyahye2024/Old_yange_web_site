@@ -57,16 +57,6 @@ export const Header: React.FC = () => {
                 >
                   {lang === 'fr' ? 'AR' : 'FR'}
                 </button>
-                <span className="text-gray-300">/</span>
-                <button
-                  type="button"
-                  onClick={() => setLang(lang === 'snk' ? 'ar' : 'snk')}
-                  className={`hover:text-[#0A5C36] transition cursor-pointer ${
-                    lang === 'snk' ? 'font-bold text-[#0A5C36]' : ''
-                  }`}
-                >
-                  {lang === 'snk' ? 'AR' : 'Soninké'}
-                </button>
               </div>
             </div>
 
@@ -167,7 +157,7 @@ export const Header: React.FC = () => {
               </button>
 
               <div className="flex items-center bg-gray-100 dark:bg-slate-800 rounded-full p-0.5 text-xs font-bold">
-                {(['ar', 'fr', 'snk'] as const).map((code) => (
+                {(['ar', 'fr'] as const).map((code) => (
                   <button
                     key={code}
                     type="button"
@@ -178,7 +168,7 @@ export const Header: React.FC = () => {
                         : 'text-gray-500 hover:text-gray-800 dark:text-slate-400'
                     }`}
                   >
-                    {code === 'ar' ? 'ع' : code === 'fr' ? 'FR' : 'SNK'}
+                    {code === 'ar' ? 'ع' : 'FR'}
                   </button>
                 ))}
               </div>
@@ -315,7 +305,7 @@ export const Header: React.FC = () => {
                 <div className="flex items-center justify-between px-2">
                   <span className="text-xs font-bold text-gray-500">{t.languageLabel}</span>
                   <div className="flex gap-1">
-                    {(['ar', 'fr', 'snk'] as const).map((code) => (
+                    {(['ar', 'fr'] as const).map((code) => (
                       <button
                         key={code}
                         type="button"
@@ -326,7 +316,7 @@ export const Header: React.FC = () => {
                             : 'bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-slate-300'
                         }`}
                       >
-                        {code === 'ar' ? 'العربية' : code === 'fr' ? 'FR' : 'Soninké'}
+                        {code === 'ar' ? 'العربية' : 'Français'}
                       </button>
                     ))}
                   </div>

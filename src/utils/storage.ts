@@ -35,7 +35,7 @@ export function toggleFavorite(article: Article): boolean {
 export function getSavedLanguage(): Language {
   try {
     const val = localStorage.getItem(LANG_KEY);
-    if (val === 'ar' || val === 'fr' || val === 'snk') return val;
+    if (val === 'ar' || val === 'fr') return val;
   } catch {
     // ignore
   }

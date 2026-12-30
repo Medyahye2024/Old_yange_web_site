@@ -1,4 +1,4 @@
-export type Language = 'ar' | 'fr' | 'snk';
+export type Language = 'ar' | 'fr';
 
 export type ArticleKind = 'news' | 'opinion' | 'report' | 'video';
 export type ArticleStatus = 'draft' | 'scheduled' | 'published';
@@ -9,7 +9,6 @@ export interface Category {
   slug: string;
   name_ar: string;
   name_fr?: string | null;
-  name_snk?: string | null;
   sort: number;
   active: number;
 }
@@ -21,18 +20,14 @@ export interface Article {
   kind: ArticleKind;
   title: string;
   title_fr?: string | null;
-  title_snk?: string | null;
   summary?: string | null;
   summary_fr?: string | null;
-  summary_snk?: string | null;
   body?: string | null;
   body_fr?: string | null;
-  body_snk?: string | null;
   category_id: number;
   category_slug?: string;
   category_name_ar?: string;
   category_name_fr?: string | null;
-  category_name_snk?: string | null;
   cover_key?: string | null;
   thumb_key?: string | null;
   gallery_keys?: string[];

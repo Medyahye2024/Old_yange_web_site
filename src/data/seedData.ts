@@ -4,15 +4,15 @@ const now = Date.now();
 const hour = 3600 * 1000;
 
 export const SEED_CATEGORIES: Category[] = [
-  { id: 1, slug: 'local', name_ar: 'أخبار ولد ينج', name_fr: 'Ould Yengé', name_snk: 'Ould Yengé', sort: 1, active: 1 },
-  { id: 2, slug: 'guidimakha', name_ar: 'كيدي ماغا', name_fr: 'Guidimakha', name_snk: 'Gidimaxa', sort: 2, active: 1 },
-  { id: 3, slug: 'reports', name_ar: 'تقارير', name_fr: 'Rapports', name_snk: 'Kibaru', sort: 3, active: 1 },
-  { id: 4, slug: 'society', name_ar: 'مجتمع', name_fr: 'Société', name_snk: 'Jamaane', sort: 4, active: 1 },
-  { id: 5, slug: 'culture', name_ar: 'ثقافة', name_fr: 'Culture', name_snk: 'Taarixu', sort: 5, active: 1 },
-  { id: 6, slug: 'video', name_ar: 'فيديو', name_fr: 'Vidéo', name_snk: 'Widewo', sort: 6, active: 1 },
-  { id: 7, slug: 'sports', name_ar: 'رياضة', name_fr: 'Sport', name_snk: 'Sipoor', sort: 7, active: 1 },
-  { id: 8, slug: 'environment', name_ar: 'بيئة', name_fr: 'Environnement', name_snk: 'Gunnin', sort: 8, active: 1 },
-  { id: 9, slug: 'development', name_ar: 'تنمية', name_fr: 'Développement', name_snk: 'Tagaaxu', sort: 9, active: 1 },
+  { id: 1, slug: 'local', name_ar: 'أخبار ولد ينج', name_fr: 'Ould Yengé', sort: 1, active: 1 },
+  { id: 2, slug: 'guidimakha', name_ar: 'كيدي ماغا', name_fr: 'Guidimakha', sort: 2, active: 1 },
+  { id: 3, slug: 'reports', name_ar: 'تقارير', name_fr: 'Rapports', sort: 3, active: 1 },
+  { id: 4, slug: 'society', name_ar: 'مجتمع', name_fr: 'Société', sort: 4, active: 1 },
+  { id: 5, slug: 'culture', name_ar: 'ثقافة', name_fr: 'Culture', sort: 5, active: 1 },
+  { id: 6, slug: 'video', name_ar: 'فيديو', name_fr: 'Vidéo', sort: 6, active: 1 },
+  { id: 7, slug: 'sports', name_ar: 'رياضة', name_fr: 'Sport', sort: 7, active: 1 },
+  { id: 8, slug: 'environment', name_ar: 'بيئة', name_fr: 'Environnement', sort: 8, active: 1 },
+  { id: 9, slug: 'development', name_ar: 'تنمية', name_fr: 'Développement', sort: 9, active: 1 },
 ];
 
 export const SEED_SETTINGS: SiteSettings = {
@@ -36,22 +36,18 @@ export const SEED_ARTICLES: Article[] = [
     kind: 'news',
     title: 'ولد ينج: اجتماع تحضيري موسع لزيارة المنسق الدائم لحزب الإنصاف',
     title_fr: 'Ould Yengé : Réunion préparatoire élargie pour la visite du coordinateur permanent',
-    title_snk: 'Ould Yengé : Jamaane xawaaninde ga naana koota',
     summary:
       'عُقد في مقاطعة ولد ينج اجتماع تحضيري موسع ضم المنتخبين والأطر والفاعلين المحليين لبحث الترتيبات التنظيمية واللوجستية.',
     summary_fr:
       'Une large réunion préparatoire s’est tenue à Ould Yengé avec les élus locaux et les cadres pour coordonner l’accueil.',
-    summary_snk: 'Kaanu do jamaane xawaaninde kootana Ould Yengé di.',
     body: `<p>احتضنت قاعة الاجتماعات بمقاطعة <strong>ولد ينج</strong> مساء اليوم اجتماعًا تحضيريًا موسعًا خصص لبحث كافة الترتيبات التنظيمية والميدانية المواكبة للزيارة المرتقبة للمنسق الدائم على مستوى ولاية كيدي ماغا.</p>
 <p>وشهد الاجتماع حضورًا لافتًا للمنتخبين المحليين، ورؤساء اللجان القروية، وممثلي الهيئات الشبابية والنسوية، حيث استعرض المتدخلون أولويات التنمية المحلية في المقاطعة، خاصة في مجالات المياه، وفك العزلة عن القرى، ودعم الأنشطة الزراعية والرعوية.</p>
 <p>وفي ختام اللقاء، تم تشكيل لجان فرعية تتولى التنسيق الميداني وتوحيد الجهود لضمان نجاح الفعاليات المبرمجة وتقديم صورة مشرّفة عن ديناميكية السكان في ولد ينج.</p>`,
     body_fr: `<p>La salle de réunion de la moughataa d’<strong>Ould Yengé</strong> a abrité aujourd’hui une réunion préparatoire élargie consacrée aux préparatifs organisationnels de la prochaine visite régionale au Guidimakha.</p><p>Les élus locaux, représentants des comités villageois et associations de jeunes et de femmes ont évoqué les priorités de développement local : accès à l’eau potable, désenclavement rural et appui agropastoral.</p>`,
-    body_snk: `<p>Ould Yengé di jamaane xawaaninde kootana do kaanu foopana.</p>`,
     category_id: 1,
     category_slug: 'local',
     category_name_ar: 'محليات',
     category_name_fr: 'Local',
-    category_name_snk: 'Kaara',
     cover_key: '/images/seed/hero-meeting.jpg',
     thumb_key: '/images/seed/hero-meeting.jpg',
     gallery_keys: ['/images/seed/hero-meeting.jpg', '/images/seed/workshop.jpg'],
@@ -71,7 +67,6 @@ export const SEED_ARTICLES: Article[] = [
     kind: 'news',
     title: 'السلطات في مقاطعة ولد ينج تشرف على إطلاق الأسبوع الوطني للشجرة',
     title_fr: 'Ould Yengé : Lancement officiel de la Semaine nationale de l’arbre',
-    title_snk: 'Ould Yengé : Yittinu soxonde kibaru kootana',
     summary:
       'انطلقت صباح اليوم فعاليات أسبوع التشجير الوطني بمشاركة السلطات الإدارية والبلدية والمتطوعين لغرس مئات الشجيرات.',
     summary_fr:
@@ -83,7 +78,6 @@ export const SEED_ARTICLES: Article[] = [
     category_slug: 'environment',
     category_name_ar: 'بيئة',
     category_name_fr: 'Environnement',
-    category_name_snk: 'Gunnin',
     cover_key: '/images/seed/tree-planting.jpg',
     thumb_key: '/images/seed/tree-planting.jpg',
     gallery_keys: ['/images/seed/tree-planting.jpg'],
@@ -103,7 +97,6 @@ export const SEED_ARTICLES: Article[] = [
     kind: 'report',
     title: 'تنظيم ورشة لتعزيز قدرات اللجان القروية للمراقبة على آليات الهجرة',
     title_fr: 'Atelier de renforcement des capacités des comités villageois au Guidimakha',
-    title_snk: 'Gidimaxa debi kaanu laabande xawaaninde',
     summary:
       'ورشة تكوينية لفائدة اللجان القروية حول التسيير التشاركي وتنسيق الجهود التنموية في قرى مقاطعة ولد ينج.',
     summary_fr:
@@ -114,7 +107,6 @@ export const SEED_ARTICLES: Article[] = [
     category_slug: 'development',
     category_name_ar: 'تنمية',
     category_name_fr: 'Développement',
-    category_name_snk: 'Tagaaxu',
     cover_key: '/images/seed/workshop.jpg',
     thumb_key: '/images/seed/workshop.jpg',
     gallery_keys: ['/images/seed/workshop.jpg'],
@@ -134,7 +126,6 @@ export const SEED_ARTICLES: Article[] = [
     kind: 'news',
     title: 'كتيبة الجيش الوطني بـ ولد ينج تخلد اليوم العالمي للجري',
     title_fr: 'Le bataillon de l’Armée nationale à Ould Yengé célèbre la Journée mondiale de la course',
-    title_snk: 'Ould Yengé sooldasi firi kiye mara',
     summary:
       'نظمت كتيبة الجيش الوطني في ولد ينج سباقًا رياضيًا بمشاركة الضباط والجنود وفاعلين رياضيين محليين.',
     summary_fr:
@@ -145,7 +136,6 @@ export const SEED_ARTICLES: Article[] = [
     category_slug: 'sports',
     category_name_ar: 'رياضة',
     category_name_fr: 'Sport',
-    category_name_snk: 'Sipoor',
     cover_key: '/images/seed/army-run.jpg',
     thumb_key: '/images/seed/army-run.jpg',
     gallery_keys: ['/images/seed/army-run.jpg'],
@@ -165,7 +155,6 @@ export const SEED_ARTICLES: Article[] = [
     kind: 'video',
     title: 'كيدي ماغا: طبيعة خلابة ومبادرات تنموية واعدة في ولد ينج',
     title_fr: 'Guidimakha : Nature généreuse et initiatives locales prometteuses',
-    title_snk: 'Gidimaxa : Gunnin do tagaaxu widewo',
     summary:
       'تقرير مصور يرصد آراء المواطنين والمنتخبين حول المشاريع التنموية والموسم الزراعي في ولاية كيدي ماغا.',
     summary_fr:
@@ -175,7 +164,6 @@ export const SEED_ARTICLES: Article[] = [
     category_slug: 'video',
     category_name_ar: 'فيديو',
     category_name_fr: 'Vidéo',
-    category_name_snk: 'Widewo',
     cover_key: '/images/seed/video-interview.jpg',
     thumb_key: '/images/seed/video-interview.jpg',
     gallery_keys: [],
@@ -195,7 +183,6 @@ export const SEED_ARTICLES: Article[] = [
     kind: 'opinion',
     title: 'أسبوع التشجير والمواطنة البيئية: دور شباب ولد ينج في حماية الواحات',
     title_fr: 'Citoyenneté écologique : le rôle des jeunes d’Ould Yengé',
-    title_snk: 'Ould Yengé jammaane do gunnin marande',
     summary:
       'مقال رأي يناقش أهمية المبادرات التطوعية الشبابية في استدامة الغطاء النباتي في قرى كيدي ماغا.',
     body: `<p>لا يقتصر النجاح في حملات التشجير على غرس الشجيرات في يوم الافتتاح، بل يبدأ التحدي الحقيقي في اليوم التالي عبر السقي والحماية والمواكبة المستمرة.</p>
@@ -204,7 +191,6 @@ export const SEED_ARTICLES: Article[] = [
     category_slug: 'society',
     category_name_ar: 'أقلام وآراء',
     category_name_fr: 'Opinions',
-    category_name_snk: 'Mirindaye',
     cover_key: '/images/seed/tree-planting.jpg',
     thumb_key: '/images/seed/tree-planting.jpg',
     gallery_keys: [],
@@ -230,7 +216,6 @@ export const SEED_ARTICLES: Article[] = [
     category_slug: 'guidimakha',
     category_name_ar: 'كيدي ماغا',
     category_name_fr: 'Guidimakha',
-    category_name_snk: 'Gidimaxa',
     cover_key: '/images/seed/workshop.jpg',
     thumb_key: '/images/seed/workshop.jpg',
     gallery_keys: [],
@@ -256,7 +241,6 @@ export const SEED_ARTICLES: Article[] = [
     category_slug: 'culture',
     category_name_ar: 'ثقافة',
     category_name_fr: 'Culture',
-    category_name_snk: 'Taarixu',
     cover_key: '/images/seed/hero-meeting.jpg',
     thumb_key: '/images/seed/hero-meeting.jpg',
     gallery_keys: [],

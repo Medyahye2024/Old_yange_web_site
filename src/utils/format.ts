@@ -14,14 +14,6 @@ export function formatRelativeTime(timestampMs: number, lang: Language = 'ar'): 
     return new Date(timestampMs).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
   }
 
-  if (lang === 'snk') {
-    if (diffMin < 1) return 'Sasa';
-    if (diffMin < 60) return `Miniti ${diffMin}`;
-    if (diffHour < 24) return `Waxati ${diffHour}`;
-    if (diffDay < 7) return `Kiye ${diffDay}`;
-    return new Date(timestampMs).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
-  }
-
   // Arabic natural relative time ("منذ ساعتين", etc.)
   if (diffMin < 1) return 'الآن';
   if (diffMin === 1) return 'منذ دقيقة';
@@ -44,31 +36,26 @@ export function formatRelativeTime(timestampMs: number, lang: Language = 'ar'): 
 
 export function getArticleTitle(article: Article, lang: Language): string {
   if (lang === 'fr' && article.title_fr) return article.title_fr;
-  if (lang === 'snk' && article.title_snk) return article.title_snk;
   return article.title;
 }
 
 export function getArticleSummary(article: Article, lang: Language): string {
   if (lang === 'fr' && article.summary_fr) return article.summary_fr;
-  if (lang === 'snk' && article.summary_snk) return article.summary_snk;
   return article.summary || '';
 }
 
 export function getArticleBody(article: Article, lang: Language): string {
   if (lang === 'fr' && article.body_fr) return article.body_fr;
-  if (lang === 'snk' && article.body_snk) return article.body_snk;
   return article.body || '';
 }
 
-export function getCategoryName(cat: Pick<Category, 'name_ar' | 'name_fr' | 'name_snk'>, lang: Language): string {
+export function getCategoryName(cat: Pick<Category, 'name_ar' | 'name_fr'>, lang: Language): string {
   if (lang === 'fr' && cat.name_fr) return cat.name_fr;
-  if (lang === 'snk' && cat.name_snk) return cat.name_snk;
   return cat.name_ar;
 }
 
 export function getArticleCategoryName(article: Article, lang: Language): string {
   if (lang === 'fr' && article.category_name_fr) return article.category_name_fr;
-  if (lang === 'snk' && article.category_name_snk) return article.category_name_snk;
   return article.category_name_ar || 'محليات';
 }
 
