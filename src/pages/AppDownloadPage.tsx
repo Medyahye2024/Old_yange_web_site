@@ -31,6 +31,9 @@ export const AppDownloadPage: React.FC = () => {
           <li>إن ظهرت رسالة «التثبيت من مصدر غير معروف» فاضغط «الإعدادات» ثم فعّل «السماح من هذا المصدر».</li>
           <li>ارجع واضغط «تثبيت» ثم «فتح».</li>
         </ol>
+        <a href="/downloads/ould-yenge-info-32bit.apk" download className="block text-center text-xs font-bold text-[#0A5C36] dark:text-emerald-400 hover:underline">
+          هاتف قديم (32 بت)؟ حمّل هذه النسخة
+        </a>
         <p className="flex items-start gap-2 text-xs text-gray-500 dark:text-slate-400">
           <ShieldCheck className="w-4 h-4 text-[#0A5C36] shrink-0 mt-0.5" />
           <span>التطبيق يأتي مباشرة من موقعنا وليس من متجر Google Play، لذلك يطلب أندرويد هذا التأكيد مرة واحدة.</span>
