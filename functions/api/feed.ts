@@ -34,9 +34,15 @@ export const onRequestGet = async (ctx: PagesContext) => {
     'SELECT * FROM categories WHERE active = 1 ORDER BY sort ASC'
   ).all();
 
+  const nowMs = Date.now();
   const { results: ads } = await DB.prepare(
-    'SELECT * FROM ads WHERE active = 1 ORDER BY id DESC'
-  ).all();
+    `SELECT * FROM ads WHERE active = 1
+     AND (starts_at IS NULL OR starts_at = 0 OR starts_at <= ?)
+     AND (ends_at IS NULL OR ends_at = 0 OR ends_at >= ?)
+     ORDER BY id DESC`
+  )
+    .bind(nowMs, nowMs)
+    .all();
 
   const { results: settingsRows } = await DB.prepare('SELECT key, value FROM settings').all<{
     key: string;

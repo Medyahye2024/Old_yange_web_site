@@ -109,4 +109,5 @@ export interface StorageStats {
   limitBytes: number;
   fileCount: number;
   warning: boolean;
+  enabled?: boolean;
 }

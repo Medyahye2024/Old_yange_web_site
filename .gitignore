@@ -12,3 +12,4 @@ mobile/build/
 mobile/.dart_tool/
 mobile/android/.gradle/
 mobile/android/local.properties
+.dev.vars

@@ -261,3 +261,18 @@ export async function verifyUploadToken(token: string, secret: string | undefine
   const sigBytes = new Uint8Array(sigHex.match(/.{1,2}/g)?.map((h) => parseInt(h, 16)) || []);
   return crypto.subtle.verify('HMAC', await hmacKey(secret, 'verify'), sigBytes, new TextEncoder().encode(payload));
 }
+
+/** PBKDF2-SHA256 hash in the same format verifyPbkdf2Password reads (100k iterations = Workers max). */
+export async function hashPbkdf2Password(password: string): Promise<string> {
+  const iterations = 100000;
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const keyMaterial = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, [
+    'deriveBits',
+  ]);
+  const bits = await crypto.subtle.deriveBits(
+    { name: 'PBKDF2', salt, iterations, hash: 'SHA-256' },
+    keyMaterial,
+    256
+  );
+  return `pbkdf2_sha256$${iterations}$${toHex(salt.buffer as ArrayBuffer)}$${toHex(bits)}`;
+}

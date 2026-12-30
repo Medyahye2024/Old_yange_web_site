@@ -219,6 +219,17 @@ export async function adminSaveCategory(cat: Partial<Category>): Promise<{ categ
   });
 }
 
+export async function adminDeleteCategory(id: number): Promise<{ ok: boolean }> {
+  return requestJson(`/api/admin/categories/${id}`, { method: 'DELETE' });
+}
+
+export async function adminReorderCategories(ids: number[]): Promise<{ ok: boolean }> {
+  return requestJson('/api/admin/categories/reorder', {
+    method: 'POST',
+    body: JSON.stringify({ ids }),
+  });
+}
+
 export async function adminListAds(): Promise<{ items: AdBanner[] }> {
   return requestJson('/api/admin/ads');
 }
@@ -232,6 +243,40 @@ export async function adminSaveAd(ad: Partial<AdBanner>): Promise<{ ad: AdBanner
 
 export async function adminDeleteAd(id: number): Promise<{ ok: boolean }> {
   return requestJson(`/api/admin/ads/${id}`, { method: 'DELETE' });
+}
+
+export async function adminGetArticle(id: number): Promise<{ article: Article }> {
+  return requestJson(`/api/admin/articles/${id}`);
+}
+
+export async function adminPatchArticle(
+  id: number,
+  patch: { status?: 'draft' | 'published'; is_featured?: number; is_breaking?: number }
+): Promise<{ article: Article }> {
+  return requestJson(`/api/admin/articles/${id}`, { method: 'PATCH', body: JSON.stringify(patch) });
+}
+
+export async function adminDeleteReport(id: number): Promise<{ ok: boolean }> {
+  return requestJson(`/api/admin/reports/${id}`, { method: 'DELETE' });
+}
+
+export interface AdminStats {
+  published: number;
+  draft: number;
+  scheduled: number;
+  reportsTotal: number;
+  reportsUnread: number;
+}
+
+export async function adminStats(): Promise<AdminStats> {
+  return requestJson('/api/admin/stats');
+}
+
+export async function adminChangePassword(current: string, next: string): Promise<{ ok: boolean }> {
+  return requestJson('/api/admin/password', {
+    method: 'POST',
+    body: JSON.stringify({ current, next }),
+  });
 }
 
 export async function adminGetSettings(): Promise<{

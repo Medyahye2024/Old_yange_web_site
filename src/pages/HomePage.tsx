@@ -85,11 +85,17 @@ export const HomePage: React.FC = () => {
                 </div>
               )}
 
-              {/* Row 3: Ad Slot ("إعلان") + Opinions ("أقلام وآراء") */}
-              <div className="grid grid-cols-2 gap-3">
-                <AdSlotCard ad={primaryAd} />
-                {opinions.length > 0 && <OpinionsFeatureCard opinions={opinions} />}
-              </div>
+              {/* Row 3: Ad Slot ("إعلان") + Opinions ("أقلام وآراء") — only when there is something to show */}
+              {(primaryAd || opinions.length > 0) && (
+                <div className="grid grid-cols-2 gap-3">
+                  {primaryAd && <AdSlotCard ad={primaryAd} />}
+                  {opinions.length > 0 && (
+                    <div className={primaryAd ? '' : 'col-span-2'}>
+                      <OpinionsFeatureCard opinions={opinions} />
+                    </div>
+                  )}
+                </div>
+              )}
 
               {/* Extra Mobile Stories */}
               {remainingCards.length > 0 && (
@@ -112,7 +118,7 @@ export const HomePage: React.FC = () => {
               <div className="grid grid-cols-3 gap-4">
                 {video && <VideoFeatureCard article={video} />}
                 {opinions.length > 0 && <OpinionsFeatureCard opinions={opinions} />}
-                <AdSlotCard ad={primaryAd} className="h-full" />
+                {primaryAd && <AdSlotCard ad={primaryAd} className="h-full" />}
               </div>
 
               {remainingCards.length > 0 && (
@@ -126,7 +132,7 @@ export const HomePage: React.FC = () => {
 
             {/* DESKTOP NEWS GRID + AD STRIP (>= lg) */}
             <section className="hidden lg:block space-y-5">
-              <AdSlotCard ad={primaryAd} className="min-h-[84px]" />
+              {primaryAd && <AdSlotCard ad={primaryAd} className="min-h-[84px]" />}
 
               <div className="grid grid-cols-3 xl:grid-cols-4 gap-5">
                 {grid.map((art) => (

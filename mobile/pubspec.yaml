@@ -9,10 +9,10 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  flutter_html: ^3.0.0
   flutter_localizations:
     sdk: flutter
   geolocator: ^14.2.0
+  html: ^0.15.8
   http: ^1.7.0
   image_picker: ^1.2.4
   intl: ^0.20.3
