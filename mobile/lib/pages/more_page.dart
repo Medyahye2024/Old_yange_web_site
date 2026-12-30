@@ -44,7 +44,7 @@ class _MorePageState extends State<MorePage> {
           'فريق العمل',
           Icons.groups_outlined,
           const Text(
-            'Mohamed Yahye\nمهندس برمجة وأمن سيبراني — عمل على تطوير هذا المشروع (الموقع والتطبيق والحماية)\n\nOuld Ewa\nالجانب القراري في المشروع',
+            'Mohamedyahye/didy/oubeid\nهاتف: 37439607\nمهندس برمجة وأمن سيبراني — عمل على تطوير هذا المشروع (الموقع والتطبيق والحماية)\n\nOuld Ewa\nالجانب القراري في المشروع',
             style: TextStyle(height: 1.8),
           ),
         ),

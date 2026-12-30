@@ -122,9 +122,13 @@ export const MorePage: React.FC = () => {
         </div>
         <ul className="space-y-2.5 text-xs sm:text-sm text-gray-600 dark:text-slate-300 leading-relaxed">
           <li>
-            <b className="text-gray-900 dark:text-white">Mohamed Yahye</b>
+            <b className="text-gray-900 dark:text-white">Mohamedyahye/didy/oubeid</b>
             <br />
             {t.teamRole1}
+            <br />
+            <a href="tel:+22237439607" dir="ltr" className="font-bold text-[#0A5C36] dark:text-emerald-400 hover:underline">
+              37439607
+            </a>
           </li>
           <li>
             <b className="text-gray-900 dark:text-white">Ould Ewa</b>
