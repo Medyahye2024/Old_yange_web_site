@@ -17,6 +17,7 @@ import {
 import { useApp } from '../../context/AppContext';
 import {
   adminCheckSession,
+  adminGetArticle,
   adminGetSettings,
   adminListAds,
   adminListArticles,
@@ -238,8 +239,15 @@ export const AdminPage: React.FC = () => {
       setEditorArticle(null);
       setTab(t);
     },
-    openEditor: (a) => {
-      setEditorArticle(a);
+    openEditor: async (a) => {
+      let full = a;
+      // List rows have no body/gallery: always edit the complete record or saving would erase them
+      if (a?.id) {
+        const res = await run(() => adminGetArticle(a.id as number));
+        if (!res) return;
+        full = res.article;
+      }
+      setEditorArticle(full);
       setTab('articles');
     },
     logout,

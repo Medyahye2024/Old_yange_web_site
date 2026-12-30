@@ -16,7 +16,7 @@ class _MorePageState extends State<MorePage> {
   @override
   void initState() {
     super.initState();
-    Api.feed().then((r) {
+    Api.feedShared().then((r) {
       if (mounted) setState(() => _s = r.feed.settings);
     }).catchError((_) {});
   }

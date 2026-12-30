@@ -24,6 +24,10 @@ The cron worker also pings Supabase every run so the free project is not paused 
 ## 3. Apply the schema and seed data
     npx wrangler d1 execute ould-yenge-db --remote --file=migrations/0001_init.sql
     npx wrangler d1 execute ould-yenge-db --remote --file=migrations/0002_seed.sql
+    npx wrangler d1 execute ould-yenge-db --remote --file=migrations/0003_admin_auth.sql
+
+`0003` creates the table that lets the admin change the password from the panel (without it "change password" fails).
+Existing installs: run only the `0003` line.
 
 ## 4. Create the Pages project and deploy
     npm install
@@ -60,3 +64,11 @@ spam check is skipped (fine for testing, not for production).
 ## 7. Optional: auto-deploy from GitHub
 Cloudflare dashboard > Workers & Pages > Create > Pages > Connect to Git, pick the repo.
 Build command `npm run build`, output directory `dist`. Add the D1/R2 bindings and secrets in the project settings.
+
+## 8. Android app and backups
+- The APK files live in `public/downloads/` (see `mobile/README.md` to rebuild them). Rebuild and redeploy the site after copying new APKs.
+- **Backups:** the cron worker no longer writes backups to storage, because the image bucket is public and a backup
+  contains reporters' contact details and exact locations. Use *Settings > Backup now (JSON)* in the admin panel
+  monthly and keep the file somewhere private.
+- Local full-stack test: create `.dev.vars` with `ADMIN_PASSWORD_HASH`, `SESSION_SECRET`, `IP_SALT`, run
+  `npx wrangler d1 migrations apply ould-yenge-db --local`, then `npm run dev:full`.

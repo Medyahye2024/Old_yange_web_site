@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'api.dart';
+import 'models.dart';
 import 'pages/favorites_page.dart';
 import 'pages/home_page.dart';
 import 'pages/more_page.dart';
@@ -57,6 +58,7 @@ class Shell extends StatefulWidget {
 
 class _ShellState extends State<Shell> {
   int _i = 0;
+  late final Future<({Feed feed, bool fromCache})> _feedFuture = Api.feedShared();
 
   static const _titles = ['ولد ينج', 'الأخبار', 'فيديو', 'المفضلة', 'المزيد'];
 
@@ -74,7 +76,7 @@ class _ShellState extends State<Shell> {
         title: Text(_titles[_i], style: const TextStyle(color: kGreen, fontWeight: FontWeight.w900)),
         actions: [
           FutureBuilder(
-            future: Api.feed(),
+            future: _feedFuture,
             builder: (context, snap) {
               final live = snap.data?.feed.liveOn ?? false;
               if (!live) return const SizedBox.shrink();

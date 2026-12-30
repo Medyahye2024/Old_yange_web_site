@@ -60,6 +60,25 @@ class Api {
     }
   }
 
+  static Future<({Feed feed, bool fromCache})>? _memo;
+  static DateTime? _memoAt;
+
+  /// Same as [feed] but reuses a result younger than 30 s (many screens ask for the feed at launch).
+  static Future<({Feed feed, bool fromCache})> feedShared() {
+    final cached = _memo;
+    final at = _memoAt;
+    if (cached != null && at != null && DateTime.now().difference(at) < const Duration(seconds: 30)) {
+      return cached;
+    }
+    final fresh = feed();
+    _memo = fresh;
+    _memoAt = DateTime.now();
+    fresh.then((_) {}, onError: (_) {
+      if (identical(_memo, fresh)) _memo = null;
+    });
+    return fresh;
+  }
+
   static Future<ArticleList> articles({String? cat, String? kind, int page = 1}) async {
     final q = <String, String>{'page': '$page', 'limit': '20'};
     if (cat != null && cat != 'all') q['cat'] = cat;

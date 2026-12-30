@@ -20,7 +20,7 @@ export interface AdminCtx {
   run: <T>(fn: () => Promise<T>, okMsg?: string) => Promise<T | undefined>;
   confirm: (message: string, okLabel?: string) => Promise<boolean>;
   setTab: (t: AdminTab) => void;
-  openEditor: (article: Partial<Article> | null) => void;
+  openEditor: (article: Partial<Article> | null) => void | Promise<void>;
   logout: () => void;
 }
 

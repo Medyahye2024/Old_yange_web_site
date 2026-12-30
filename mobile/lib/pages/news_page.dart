@@ -31,7 +31,7 @@ class _NewsPageState extends State<NewsPage> {
       if (_scroll.position.pixels > _scroll.position.maxScrollExtent - 300) _loadMore();
     });
     if (widget.showCategories) {
-      Api.feed().then((r) {
+      Api.feedShared().then((r) {
         if (mounted) setState(() => _cats = r.feed.categories);
       }).catchError((_) {});
     }

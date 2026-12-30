@@ -36,6 +36,17 @@ const ARTICLE_LIST_COLUMNS = `a.id, a.slug, a.kind, a.title, a.summary, a.catego
   a.video_url, a.author_name, a.is_featured, a.is_breaking, a.status, a.published_at, a.created_at,
   a.updated_at, a.source_report_id, c.slug AS category_slug, c.name_ar AS category_name_ar`;
 
+const withGallery = (a: Record<string, unknown> | null) =>
+  a ? { ...a, gallery_keys: a.gallery_keys ? safeJson(String(a.gallery_keys)) : [] } : a;
+function safeJson(v: string): unknown[] {
+  try {
+    const d = JSON.parse(v);
+    return Array.isArray(d) ? d : [];
+  } catch {
+    return [];
+  }
+}
+
 const err = (message: string, status = 400) => jsonResponse({ error: message }, status);
 const isLocalKey = (k?: string | null): k is string => Boolean(k && !k.startsWith('/') && !/^https?:/.test(k));
 
@@ -195,9 +206,7 @@ export const onRequest = async (ctx: PagesContext<{ route: string | string[] }>)
       const id = Number(route.split('/')[1]);
       const article = await DB.prepare('SELECT * FROM articles WHERE id = ?').bind(id).first<Record<string, unknown>>();
       if (!article) return err('الخبر غير موجود', 404);
-      return jsonResponse({
-        article: { ...article, gallery_keys: article.gallery_keys ? JSON.parse(String(article.gallery_keys)) : [] },
-      });
+      return jsonResponse({ article: withGallery(article) });
     }
 
     if (route === 'articles' && method === 'POST') {
@@ -237,8 +246,10 @@ export const onRequest = async (ctx: PagesContext<{ route: string | string[] }>)
           body.source_report_id || null
         )
         .run();
-      const article = await DB.prepare('SELECT * FROM articles WHERE id = ?').bind(res.meta.last_row_id).first();
-      return jsonResponse({ article }, 201);
+      const article = await DB.prepare('SELECT * FROM articles WHERE id = ?')
+        .bind(res.meta.last_row_id)
+        .first<Record<string, unknown>>();
+      return jsonResponse({ article: withGallery(article) }, 201);
     }
 
     if (route.match(/^articles\/\d+$/) && method === 'PUT') {
@@ -252,6 +263,11 @@ export const onRequest = async (ctx: PagesContext<{ route: string | string[] }>)
       if (Number(body.is_featured) === 1) {
         await DB.prepare('UPDATE articles SET is_featured = 0 WHERE id != ?').bind(id).run();
       }
+      const prev = await DB.prepare('SELECT status FROM articles WHERE id = ?').bind(id).first<{ status: string }>();
+      if (!prev) return err('الخبر غير موجود', 404);
+      // Publishing a draft/scheduled article stamps it with the real publication time
+      const finalPublishedAt =
+        status === 'published' ? (prev.status === 'published' ? Math.min(publishedAt, now) : now) : publishedAt;
       await DB.prepare(
         `UPDATE articles SET
           kind = ?, title = ?, summary = ?, body = ?, category_id = ?,
@@ -273,13 +289,13 @@ export const onRequest = async (ctx: PagesContext<{ route: string | string[] }>)
           body.is_featured ? 1 : 0,
           body.is_breaking ? 1 : 0,
           status,
-          status === 'published' ? Math.min(publishedAt, now) : publishedAt,
+          finalPublishedAt,
           now,
           id
         )
         .run();
-      const article = await DB.prepare('SELECT * FROM articles WHERE id = ?').bind(id).first();
-      return jsonResponse({ article });
+      const article = await DB.prepare('SELECT * FROM articles WHERE id = ?').bind(id).first<Record<string, unknown>>();
+      return jsonResponse({ article: withGallery(article) });
     }
 
     // Quick toggles from the list (publish/unpublish, hero, breaking)
@@ -290,9 +306,9 @@ export const onRequest = async (ctx: PagesContext<{ route: string | string[] }>)
       if (patch.status !== undefined) {
         if (!['draft', 'published'].includes(patch.status)) return err('حالة غير صالحة');
         await DB.prepare(
-          `UPDATE articles SET status = ?, published_at = CASE WHEN ? = 'published' AND published_at > ? THEN ? ELSE published_at END, updated_at = ? WHERE id = ?`
+          `UPDATE articles SET status = ?, published_at = CASE WHEN ? = 'published' AND status != 'published' THEN ? ELSE published_at END, updated_at = ? WHERE id = ?`
         )
-          .bind(patch.status, patch.status, now, now, now, id)
+          .bind(patch.status, patch.status, now, now, id)
           .run();
       }
       if (patch.is_featured !== undefined) {
@@ -306,8 +322,8 @@ export const onRequest = async (ctx: PagesContext<{ route: string | string[] }>)
           .bind(Number(patch.is_breaking) ? 1 : 0, now, id)
           .run();
       }
-      const article = await DB.prepare('SELECT * FROM articles WHERE id = ?').bind(id).first();
-      return jsonResponse({ article });
+      const article = await DB.prepare('SELECT * FROM articles WHERE id = ?').bind(id).first<Record<string, unknown>>();
+      return jsonResponse({ article: withGallery(article) });
     }
 
     if (route.match(/^articles\/\d+$/) && method === 'DELETE') {
@@ -403,8 +419,10 @@ export const onRequest = async (ctx: PagesContext<{ route: string | string[] }>)
         .bind(res.meta.last_row_id, id)
         .run();
 
-      const article = await DB.prepare('SELECT * FROM articles WHERE id = ?').bind(res.meta.last_row_id).first();
-      return jsonResponse({ article });
+      const article = await DB.prepare('SELECT * FROM articles WHERE id = ?')
+        .bind(res.meta.last_row_id)
+        .first<Record<string, unknown>>();
+      return jsonResponse({ article: withGallery(article) });
     }
 
     // ---- Categories ----------------------------------------------------------------

@@ -28,6 +28,20 @@ export const ArticlesTab: React.FC<Props> = ({ editorArticle, setEditorArticle }
   return <List onEdit={setEditorArticle} />;
 };
 
+/** gallery_keys may arrive as an array or as a raw JSON string depending on the endpoint. */
+function normalizeKeys(v: unknown): string[] {
+  if (Array.isArray(v)) return v.map(String);
+  if (typeof v === 'string' && v) {
+    try {
+      const d = JSON.parse(v);
+      return Array.isArray(d) ? d.map(String) : [];
+    } catch {
+      return [];
+    }
+  }
+  return [];
+}
+
 const List: React.FC<{ onEdit: (a: Partial<Article>) => void }> = ({ onEdit }) => {
   const { articles, categories, reload, run, confirm, openEditor } = useAdmin();
   const [q, setQ] = useState('');
@@ -222,7 +236,7 @@ const IconBtn: React.FC<{
 
 const Editor: React.FC<{ initial: Partial<Article>; onClose: () => void }> = ({ initial, onClose }) => {
   const { categories, storage, reload, run, toast } = useAdmin();
-  const [form, setForm] = useState<Partial<Article>>({ ...initial, gallery_keys: initial.gallery_keys || [] });
+  const [form, setForm] = useState<Partial<Article>>({ ...initial, gallery_keys: normalizeKeys(initial.gallery_keys) });
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState<'cover' | 'gallery' | null>(null);
   const set = (patch: Partial<Article>) => setForm((f) => ({ ...f, ...patch }));
