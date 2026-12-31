@@ -131,7 +131,7 @@ export const MorePage: React.FC = () => {
             </a>
           </li>
           <li>
-            <b className="text-gray-900 dark:text-white">Ould Ewa</b>
+            <b className="text-gray-900 dark:text-white">Abdellahi El housseine Ahmed Dekle</b>
             <br />
             {t.teamRole2}
           </li>
